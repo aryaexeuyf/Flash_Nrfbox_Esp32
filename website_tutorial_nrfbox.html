@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flashing Firmware NrfBox - Panduan Android</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #8b5cf6;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --card: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f9ff, #e0e7ff);
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 16px 0;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeInUp 0.6s var(--delay) forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:nth-child(1) { --delay: 0.1s; }
+    .card:nth-child(2) { --delay: 0.2s; }
+    .card:nth-child(3) { --delay: 0.3s; }
+    .card:nth-child(4) { --delay: 0.4s; }
+    .card:nth-child(5) { --delay: 0.5s; }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+    }
+
+    h2 i {
+      font-size: 1.3rem;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      background: #ede9fe;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 600;
+      color: #5b21b6;
+    }
+
+    .note, .tip, .warning {
+      padding: 14px;
+      border-radius: 14px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .note { background: #fffbeb; border-left: 4px solid var(--warning); }
+    .tip { background: #ecfdf5; border-left: 4px solid var(--success); }
+    .warning { background: #fef2f2; border-left: 4px solid var(--danger); }
+
+    .download-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), #7c2d12);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      margin: 20px auto;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .download-btn i {
+      margin-right: 8px;
+    }
+
+    .countdown {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 15px 0;
+      height: 30px;
+    }
+
+    .success-msg {
+      text-align: center;
+      color: var(--success);
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .schema-img {
+      width: 100%;
+      border-radius: 16px;
+      margin: 16px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 16px;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      font-size: 0.75rem;
+      color: rgba(15, 23, 42, 0.25);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      .card { padding: 18px; }
+      .download-btn { padding: 14px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">by aptech/aryaputra</div>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-wifi"></i> Flashing Firmware NrfBox</h1>
+      <p class="subtitle">Panduan Android • OTG • Untuk Pemula</p>
+    </header>
+
+    <!-- Bahan -->
+    <div class="card">
+      <h2><i class="fas fa-list-check"></i> Bahan yang Dibutuhkan</h2>
+      <ul>
+        <li><strong>ESP32 DevKit</strong> (WROOM v1-v4, DOIT, ESP32U) — <em>jangan ESP32 Mini, C3, S3!</em></li>
+        <li><strong>Kabel data</strong> yang support transfer file (rekomendasi: Vention atau kabel Arduino biru)</li>
+        <li><strong>2x nRF24L01</strong> (varian bebas, pastikan IC asli — beli di DX Tronics)</li>
+        <li><strong>Baterai LiPo 1000mAh</strong> dengan BMS internal (pilih yang rating bagus)</li>
+        <li><strong>Modul charger TP4056</strong> (1A)</li>
+      </ul>
+      <div class="note">
+        <i class="fas fa-info-circle"></i> Pastikan ESP32 tipe <span class="highlight">DevKit</span>! Firmware NrfBox hanya kompatibel dengan DevKit.
+      </div>
+    </div>
+
+    <!-- Langkah Flashing -->
+    <div class="card">
+      <h2><i class="fas fa-mobile-alt"></i> Langkah Flashing via Android</h2>
+      <ol>
+        <li>Install aplikasi <a href="https://play.google.com/store/apps/details?id=com.esp_flash.esp_flash_app" target="_blank" style="color: var(--primary);">ESP32 Flasher</a> dari Play Store.</li>
+        <li>Buka aplikasi → pilih chip <span class="highlight">ESP32</span> → aktifkan <strong>Auto Bootloader</strong>.</li>
+        <li>Extract file ZIP menggunakan <strong>ZArchiver</strong>, lalu ambil:
+          <ul>
+            <li><span class="highlight">NrfBox.bin</span> → offset: <strong>0x10000</strong></li>
+            <li><span class="highlight">Partitions.bin</span> → offset: <strong>0x8000</strong></li>
+          </ul>
+        </li>
+        <li>Atur urutan di aplikasi: <strong>NrfBox.bin di atas</strong>, <strong>Partitions.bin di bawah</strong> (lihat file <span class="highlight">urutan flash.jpg</span>).</li>
+        <li>Sambungkan ESP32 via OTG → tekan <strong>FLASH</strong>.</li>
+      </ol>
+      <div class="tip">
+        <i class="fas fa-lightbulb"></i> Pastikan HP kamu Android 9+ dan sudah aktifkan mode OTG!
+      </div>
+    </div>
+
+    <!-- Skema Wiring -->
+    <div class="card">
+      <h2><i class="fas fa-project-diagram"></i> Skema Wiring</h2>
+      <img src="https://raw.githubusercontent.com/aryaexeuyf/Image/main/skema%20nrfbox.png" 
+           alt="Skema Wiring NrfBox" 
+           class="schema-img">
+      <div class="warning">
+        <i class="fas fa-exclamation-triangle"></i> <strong>PERINGATAN KRITIS:</strong><br>
+        nRF24L01 harus menggunakan <strong>power supply eksternal 3.3V (step-down)</strong>.<br>
+        Jangan pakai regulator internal ESP32 (AMS1117)! Arus jammer >3A, sedangkan AMS1117 hanya tahan 2A → bisa <strong>gosong</strong> dan nRF sering disconnect.
+      </div>
+    </div>
+
+    <!-- Verifikasi -->
+    <div class="card">
+      <h2><i class="fas fa-check-circle"></i> Verifikasi Firmware</h2>
+      <p>Setelah flashing selesai:</p>
+      <ul>
+        <li>Nyalakan perangkat dengan baterai</li>
+        <li>Pastikan <strong>OLED menyala</strong> → tanda firmware berjalan normal</li>
+        <li>Jika OLED mati, cek wiring dan ulangi flashing</li>
+      </ul>
+    </div>
+
+    <!-- Tombol Download -->
+    <div style="text-align: center;">
+      <button id="downloadBtn" class="download-btn">
+        <i class="fas fa-download"></i> Download ZIP Lengkap (Firmware + Skema)
+      </button>
+      <div id="countdown" class="countdown"></div>
+      <div id="successMsg" class="success-msg">✅ Sukses! File sedang diunduh...</div>
+    </div>
+
+    <footer>
+      <p>Panduan ini dibuat untuk komunitas NrfBox BlueJammer<br>
+      <i class="fas fa-heart" style="color:#ef4444;"></i> Semoga berhasil!</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+      // Langsung trigger download
+      const link = document.createElement('a');
+      link.href = 'https://github.com/aryaexeuyf/Image/releases/download/v2.0.0/Tutor_flash_NrfBox.zip';
+      link.download = 'Tutor_flash_NrfBox.zip';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Animasi countdown
+      const countdownEl = document.getElementById('countdown');
+      const successEl = document.getElementById('successMsg');
+      let count = 3;
+      countdownEl.textContent = count;
+      countdownEl.style.opacity = '1';
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          countdownEl.style.opacity = '0';
+          setTimeout(() => {
+            successEl.style.opacity = '1';
+          }, 300);
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
